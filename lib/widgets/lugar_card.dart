@@ -68,70 +68,61 @@ class _LugarCardState extends State<LugarCard> {
     );
   }
 
-  // DISEÑO PARA CUADRÍCULA (Corrección para tu imagen)
-  Widget _buildGridContent() {
-    return Column(
+  // DISEÑO PARA CUADRÍCULA (Corrección para imagen)
+Widget _buildGridContent() {
+  return Padding(
+    padding: const EdgeInsets.all(8.0),
+    child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Parte Superior: Icono grande o Imagen simulada
-        Expanded(
-          flex: 2,
-          child: Container(
-            width: double.infinity,
-            color: Colors.deepPurple.shade50,
-            child: const Icon(Icons.place, size: 64, color: Colors.deepPurple),
-          ),
+        // Icono o imagen superior
+        Container(
+          width: double.infinity,
+          height: 80, // tamaño fijo
+          color: Colors.deepPurple.shade50,
+          child: const Icon(Icons.place, size: 48, color: Colors.deepPurple),
         ),
-        // Parte Inferior: Textos y Botón Favorito
-        Expanded(
-          flex: 3,
-          child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        widget.lugar.nombre,
-                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    InkWell(
-                      onTap: () => setState(() => esFavorito = !esFavorito),
-                      child: Icon(
-                        esFavorito ? Icons.favorite : Icons.favorite_border,
-                        size: 20,
-                        color: esFavorito ? Colors.red : null,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  widget.lugar.direccion,
-                  style: TextStyle(fontSize: 12, color: Colors.grey[600]),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(height: 4),
-                Expanded(
-                  child: Text(
-                    widget.lugar.descripcion,
-                    style: const TextStyle(fontSize: 13),
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-              ],
+        const SizedBox(height: 8),
+        // Nombre y botón favorito
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              child: Text(
+                widget.lugar.nombre,
+                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
-          ),
+            InkWell(
+              onTap: () => setState(() => esFavorito = !esFavorito),
+              child: Icon(
+                esFavorito ? Icons.favorite : Icons.favorite_border,
+                size: 20,
+                color: esFavorito ? Colors.red : null,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        // Dirección
+        Text(
+          widget.lugar.direccion,
+          style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+        const SizedBox(height: 4),
+        // Descripción
+        Text(
+          widget.lugar.descripcion,
+          style: const TextStyle(fontSize: 13),
+          maxLines: 3,
+          overflow: TextOverflow.ellipsis,
         ),
       ],
-    );
-  }
+    ),
+  );
+}
 }

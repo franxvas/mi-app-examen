@@ -42,11 +42,10 @@ class DefaultFirebaseOptions {
     measurementId: 'G-T31PHF82E8',
   );
 
-  // NOTA: Para Android/iOS nativo, se requieren los appId específicos generados en la consola.
-  // Se ha actualizado el projectId, pero asegúrate de que los appId coincidan con tu proyecto 'mi-app-examen'.
+
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyDYPupvah7SBXEjGS5q5-1CqNibbvZ6VfQ', // Usando la misma API Key por defecto
-    appId: '1:797666810644:android:placeholder', // Reemplazar si tienes el dato real
+    appId: '1:797666810644:android:placeholder',
     messagingSenderId: '797666810644',
     projectId: 'mi-app-examen',
     storageBucket: 'mi-app-examen.firebasestorage.app',
@@ -54,7 +53,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyDYPupvah7SBXEjGS5q5-1CqNibbvZ6VfQ',
-    appId: '1:797666810644:ios:placeholder', // Reemplazar si tienes el dato real
+    appId: '1:797666810644:ios:placeholder', 
     messagingSenderId: '797666810644',
     projectId: 'mi-app-examen',
     storageBucket: 'mi-app-examen.firebasestorage.app',
