@@ -9,12 +9,12 @@ class FirebaseLugaresService {
 
   CollectionReference get _lugaresCol => _db.collection('lugares');
 
-  // CREATE – ya implementado
+  // CREATE
   Future<void> guardarLugar(Lugar lugar) async {
     await _lugaresCol.add(lugar.aMapa());
   }
 
-  // READ – lista en tiempo real
+  // READ
   Stream<List<Lugar>> escucharLugares() {
     return _lugaresCol.snapshots().map(
       (snapshot) {
@@ -30,15 +30,13 @@ class FirebaseLugaresService {
     );
   }
 
-  // UPDATE – para el examen (lo implementan los estudiantes)
+  // UPDATE - Actividad 3a
   Future<void> actualizarLugar(Lugar lugar) async {
-    // TODO: Implementar en el examen (editar lugar)
-    throw UnimplementedError();
+    await _lugaresCol.doc(lugar.id).update(lugar.aMapa());
   }
 
-  // DELETE – para el examen (lo implementan los estudiantes)
+  // DELETE - Actividad 3b
   Future<void> eliminarLugar(String id) async {
-    // TODO: Implementar en el examen (eliminar lugar)
-    throw UnimplementedError();
+    await _lugaresCol.doc(id).delete();
   }
 }

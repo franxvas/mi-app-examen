@@ -3,7 +3,9 @@ import '../models/lugar.dart';
 import '../services/firebase_lugares_service.dart';
 
 class FormularioLugarScreen extends StatefulWidget {
-  const FormularioLugarScreen({super.key});
+  final Lugar? lugar; // Para edición (Actividad 4)
+
+  const FormularioLugarScreen({super.key, this.lugar});
 
   @override
   State<FormularioLugarScreen> createState() => _FormularioLugarScreenState();
@@ -18,6 +20,17 @@ class _FormularioLugarScreenState extends State<FormularioLugarScreen> {
   bool _guardando = false;
 
   @override
+  void initState() {
+    super.initState();
+    // Si estamos editando, llenar los campos
+    if (widget.lugar != null) {
+      _nombreCtrl.text = widget.lugar!.nombre;
+      _descripcionCtrl.text = widget.lugar!.descripcion;
+      _direccionCtrl.text = widget.lugar!.direccion;
+    }
+  }
+
+  @override
   void dispose() {
     _nombreCtrl.dispose();
     _descripcionCtrl.dispose();
@@ -30,20 +43,37 @@ class _FormularioLugarScreenState extends State<FormularioLugarScreen> {
 
     setState(() => _guardando = true);
 
-    final nuevoLugar = Lugar.nuevo(
-      nombre: _nombreCtrl.text.trim(),
-      descripcion: _descripcionCtrl.text.trim(),
-      direccion: _direccionCtrl.text.trim(),
-    );
-
     try {
-      await FirebaseLugaresService.instancia.guardarLugar(nuevoLugar);
+      if (widget.lugar == null) {
+        // CREAR NUEVO
+        final nuevoLugar = Lugar.nuevo(
+          nombre: _nombreCtrl.text.trim(),
+          descripcion: _descripcionCtrl.text.trim(),
+          direccion: _direccionCtrl.text.trim(),
+        );
+        await FirebaseLugaresService.instancia.guardarLugar(nuevoLugar);
+      } else {
+        // EDITAR EXISTENTE (Actividad 3 y 4)
+        final lugarEditado = Lugar(
+          id: widget.lugar!.id,
+          nombre: _nombreCtrl.text.trim(),
+          descripcion: _descripcionCtrl.text.trim(),
+          direccion: _direccionCtrl.text.trim(),
+        );
+        await FirebaseLugaresService.instancia.actualizarLugar(lugarEditado);
+      }
+
       if (!mounted) return;
+      
+      // Actividad 2: SnackBar de éxito
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Operación realizada correctamente')),
+      );
       Navigator.pop(context, true);
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text('Error al guardar: $e')));
+          .showSnackBar(SnackBar(content: Text('Error: $e')));
     } finally {
       if (mounted) setState(() => _guardando = false);
     }
@@ -51,8 +81,9 @@ class _FormularioLugarScreenState extends State<FormularioLugarScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final titulo = widget.lugar == null ? 'Registrar lugar' : 'Editar lugar';
     return Scaffold(
-      appBar: AppBar(title: const Text('Registrar lugar')),
+      appBar: AppBar(title: Text(titulo)),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Form(
@@ -70,8 +101,12 @@ class _FormularioLugarScreenState extends State<FormularioLugarScreen> {
                 controller: _descripcionCtrl,
                 decoration: const InputDecoration(labelText: 'Descripción'),
                 maxLines: 2,
-                validator: (v) =>
-                    v == null || v.isEmpty ? 'Ingrese una descripción' : null,
+                validator: (v) {
+                  if (v == null || v.isEmpty) return 'Ingrese una descripción';
+                  // Actividad 2: Mínimo 10 caracteres
+                  if (v.length < 10) return 'Mínimo 10 caracteres';
+                  return null;
+                },
               ),
               const SizedBox(height: 12),
               TextFormField(
@@ -85,7 +120,7 @@ class _FormularioLugarScreenState extends State<FormularioLugarScreen> {
                   ? const CircularProgressIndicator()
                   : ElevatedButton(
                       onPressed: _guardar,
-                      child: const Text('Guardar lugar'),
+                      child: Text(widget.lugar == null ? 'Guardar' : 'Actualizar'),
                     ),
             ],
           ),

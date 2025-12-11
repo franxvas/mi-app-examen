@@ -4,16 +4,6 @@ import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
 import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, kIsWeb, TargetPlatform;
 
-/// Default [FirebaseOptions] for use with your Firebase apps.
-///
-/// Example:
-/// ```dart
-/// import 'firebase_options.dart';
-/// // ...
-/// await Firebase.initializeApp(
-///   options: DefaultFirebaseOptions.currentPlatform,
-/// );
-/// ```
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
@@ -27,11 +17,12 @@ class DefaultFirebaseOptions {
       case TargetPlatform.macOS:
         return macos;
       case TargetPlatform.windows:
-        return windows;
+        throw UnsupportedError(
+          'DefaultFirebaseOptions have not been configured for windows.',
+        );
       case TargetPlatform.linux:
         throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for linux - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
+          'DefaultFirebaseOptions have not been configured for linux.',
         );
       default:
         throw UnsupportedError(
@@ -40,49 +31,42 @@ class DefaultFirebaseOptions {
     }
   }
 
+  // CONFIGURACIÓN WEB ACTUALIZADA SEGÚN TU SOLICITUD
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyCHVaLpOpH1s-oFs1DRLJ-X2wbwVLgY-74',
-    appId: '1:475860260418:web:46d4648847276489a27fdb',
-    messagingSenderId: '475860260418',
-    projectId: 'examen-final-92ee0',
-    authDomain: 'examen-final-92ee0.firebaseapp.com',
-    storageBucket: 'examen-final-92ee0.firebasestorage.app',
-    measurementId: 'G-ENPY7BF8QF',
+    apiKey: 'AIzaSyDYPupvah7SBXEjGS5q5-1CqNibbvZ6VfQ',
+    appId: '1:797666810644:web:b4ed5b5109a8e86af4c001',
+    messagingSenderId: '797666810644',
+    projectId: 'mi-app-examen',
+    authDomain: 'mi-app-examen.firebaseapp.com',
+    storageBucket: 'mi-app-examen.firebasestorage.app',
+    measurementId: 'G-T31PHF82E8',
   );
 
+  // NOTA: Para Android/iOS nativo, se requieren los appId específicos generados en la consola.
+  // Se ha actualizado el projectId, pero asegúrate de que los appId coincidan con tu proyecto 'mi-app-examen'.
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyC9AOTrdKK07XJC_RFZTLLw1_x1KxhCvfI',
-    appId: '1:475860260418:android:ea0b3275cff4a491a27fdb',
-    messagingSenderId: '475860260418',
-    projectId: 'examen-final-92ee0',
-    storageBucket: 'examen-final-92ee0.firebasestorage.app',
+    apiKey: 'AIzaSyDYPupvah7SBXEjGS5q5-1CqNibbvZ6VfQ', // Usando la misma API Key por defecto
+    appId: '1:797666810644:android:placeholder', // Reemplazar si tienes el dato real
+    messagingSenderId: '797666810644',
+    projectId: 'mi-app-examen',
+    storageBucket: 'mi-app-examen.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyAGFdUSu8YoWlyJtIVIe9SdyQ-hGdSfiGc',
-    appId: '1:475860260418:ios:478ba77f1c5e1645a27fdb',
-    messagingSenderId: '475860260418',
-    projectId: 'examen-final-92ee0',
-    storageBucket: 'examen-final-92ee0.firebasestorage.app',
+    apiKey: 'AIzaSyDYPupvah7SBXEjGS5q5-1CqNibbvZ6VfQ',
+    appId: '1:797666810644:ios:placeholder', // Reemplazar si tienes el dato real
+    messagingSenderId: '797666810644',
+    projectId: 'mi-app-examen',
+    storageBucket: 'mi-app-examen.firebasestorage.app',
     iosBundleId: 'com.example.miApp',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyAGFdUSu8YoWlyJtIVIe9SdyQ-hGdSfiGc',
-    appId: '1:475860260418:ios:478ba77f1c5e1645a27fdb',
-    messagingSenderId: '475860260418',
-    projectId: 'examen-final-92ee0',
-    storageBucket: 'examen-final-92ee0.firebasestorage.app',
+    apiKey: 'AIzaSyDYPupvah7SBXEjGS5q5-1CqNibbvZ6VfQ',
+    appId: '1:797666810644:ios:placeholder',
+    messagingSenderId: '797666810644',
+    projectId: 'mi-app-examen',
+    storageBucket: 'mi-app-examen.firebasestorage.app',
     iosBundleId: 'com.example.miApp',
-  );
-
-  static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyCHVaLpOpH1s-oFs1DRLJ-X2wbwVLgY-74',
-    appId: '1:475860260418:web:58cff65a32df1899a27fdb',
-    messagingSenderId: '475860260418',
-    projectId: 'examen-final-92ee0',
-    authDomain: 'examen-final-92ee0.firebaseapp.com',
-    storageBucket: 'examen-final-92ee0.firebasestorage.app',
-    measurementId: 'G-HYG1K293GP',
   );
 }

@@ -23,7 +23,13 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Future<void> _ingresar() async {
-    if (!_formKey.currentState!.validate()) return;
+    // Actividad 1: Mostrar SnackBar si es inválido
+    if (!_formKey.currentState!.validate()) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Formulario inválido, revise los campos.')),
+      );
+      return;
+    }
 
     setState(() => _cargando = true);
     await Future.delayed(const Duration(seconds: 1));
@@ -46,11 +52,15 @@ class _LoginScreenState extends State<LoginScreen> {
               TextFormField(
                 controller: _correoCtrl,
                 decoration: const InputDecoration(labelText: 'Correo'),
+                keyboardType: TextInputType.emailAddress,
                 validator: (valor) {
                   if (valor == null || valor.isEmpty) {
                     return 'Ingrese su correo';
                   }
-                  // Aquí los alumnos pueden mejorar la validación
+                  // Actividad 1a: Formato simple (@ y .)
+                  if (!valor.contains('@') || !valor.contains('.')) {
+                    return 'Ingrese un correo válido';
+                  }
                   return null;
                 },
               ),
@@ -62,6 +72,10 @@ class _LoginScreenState extends State<LoginScreen> {
                 validator: (valor) {
                   if (valor == null || valor.isEmpty) {
                     return 'Ingrese su contraseña';
+                  }
+                  // Actividad 1b: Mínimo 6 caracteres
+                  if (valor.length < 6) {
+                    return 'La contraseña debe tener al menos 6 caracteres';
                   }
                   return null;
                 },

@@ -25,7 +25,15 @@ class HomeScreen extends StatelessWidget {
                 Navigator.pushNamed(context, AppRoutes.listaLugares);
               },
               icon: const Icon(Icons.list),
-              label: const Text('Ver lista de lugares'),
+              label: const Text('Ver lugares (Firestore)'),
+            ),
+            const SizedBox(height: 12),
+            ElevatedButton.icon(
+              onPressed: () {
+                Navigator.pushNamed(context, AppRoutes.apiLugares);
+              },
+              icon: const Icon(Icons.cloud_download),
+              label: const Text('Ver API externa'),
             ),
           ],
         ),
